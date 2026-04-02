@@ -13,16 +13,16 @@
     <ul>
         {% for item in cart_items %}
             <li>
-                <strong>{{ item.product.title }}</strong>
+                <strong>{{ item.product.name }}</strong>
                 — {{ item.quantity }} шт. × {{ item.product.price }} руб. = {{ item.amount }} руб.
-                <form action="{% url 'cart_remove' item.product.id %}" method="post" style="display:inline; margin-left: 10px;">
+                <form action="{% url 'catalog:cart_remove' item.product.id %}" method="post" style="display:inline; margin-left: 10px;">
                     {% csrf_token %}
                     <button type="submit">Удалить</button>
                 </form>
             </li>
         {% endfor %}
     </ul>
-    <form action="{% url 'cart_clear' %}" method="post">
+    <form action="{% url 'catalog:cart_clear' %}" method="post">
         {% csrf_token %}
         <button type="submit">Очистить корзину</button>
     </form>
@@ -30,6 +30,6 @@
     <p>Ваша корзина пока пуста.</p>
 {% endif %}
 
-<p><a href="{% url 'catalog_index' %}">Вернуться в каталог</a></p>
+<p><a href="{% url 'catalog:catalog_index' %}">Вернуться в каталог</a></p>
 </body>
 </html>

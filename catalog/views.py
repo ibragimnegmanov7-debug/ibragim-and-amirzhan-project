@@ -1,5 +1,10 @@
+from decimal import Decimal, InvalidOperation
+
+from django.core.paginator import Paginator
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-from .models import Category, Product
+
+from .models import Catalog, Product
 
 
 def _get_cart(request):
@@ -17,7 +22,7 @@ def _cart_items(request):
         return [], 0, 0
 
     product_ids = [int(pk) for pk in cart.keys()]
-    products = Product.objects.filter(id__in=product_ids, available=True)
+    products = Product.objects.filter(id__in=product_ids, is_active=True)
     items = []
     total_quantity = 0
     total_price = 0
@@ -37,14 +42,73 @@ def _cart_items(request):
 
 
 def index(request):
-    categories = Category.objects.all()
-    products = Product.objects.filter(available=True)
+    categories = Catalog.objects.all()
+    products = Product.objects.filter(is_active=True)
+
+    q = request.GET.get('q', '').strip()
+    if q:
+        products = products.filter(Q(name__icontains=q) | Q(description__icontains=q))
+
     cart = _get_cart(request)
     cart_quantity = sum(cart.values()) if cart else 0
     return render(request, 'catalog/index.html', {
         'categories': categories,
         'products': products,
         'cart_quantity': cart_quantity,
+    })
+
+
+def product_list_by_category(request, slug):
+    catalog_obj = get_object_or_404(Catalog, slug=slug)
+    qs = Product.objects.filter(catalog=catalog_obj, is_active=True)
+    qs = qs.select_related('catalog').prefetch_related('images')
+
+    q = request.GET.get('q', '').strip()
+    if q:
+        qs = qs.filter(Q(name__icontains=q) | Q(description__icontains=q))
+
+    min_price = request.GET.get('min_price', '').strip()
+    max_price = request.GET.get('max_price', '').strip()
+
+    try:
+        if min_price:
+            qs = qs.filter(price__gte=Decimal(min_price))
+        if max_price:
+            qs = qs.filter(price__lte=Decimal(max_price))
+    except (InvalidOperation, ValueError):
+        pass
+
+    if request.GET.get('in_stock') == '1':
+        qs = qs.filter(stock__gt=0)
+
+    sort = request.GET.get('sort', '')
+    if sort == 'price_asc':
+        qs = qs.order_by('price')
+    elif sort == 'price_desc':
+        qs = qs.order_by('-price')
+    elif sort == 'new':
+        qs = qs.order_by('-id')
+    else:
+        qs = qs.order_by('name')
+
+    paginator = Paginator(qs, 8)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    params = request.GET.copy()
+    params.pop('page', None)
+    qs_params = params.urlencode()
+
+    return render(request, 'catalog/product_list.html', {
+        'catalog': catalog_obj,
+        'page_obj': page_obj,
+        'qs_params': qs_params,
+    })
+
+
+def product_detail(request, slug):
+    product = get_object_or_404(Product, slug=slug, is_active=True)
+    return render(request, 'catalog/product_detail.html', {
+        'product': product,
     })
 
 
@@ -58,12 +122,12 @@ def cart_index(request):
 
 
 def cart_add(request, product_id):
-    product = get_object_or_404(Product, pk=product_id, available=True)
+    product = get_object_or_404(Product, pk=product_id, is_active=True)
     cart = _get_cart(request)
     product_key = str(product.id)
     cart[product_key] = cart.get(product_key, 0) + 1
     _save_cart(request, cart)
-    return redirect('cart_index')
+    return redirect('catalog:cart_index')
 
 
 def cart_remove(request, product_id):
@@ -72,9 +136,9 @@ def cart_remove(request, product_id):
     if product_key in cart:
         cart.pop(product_key)
         _save_cart(request, cart)
-    return redirect('cart_index')
+    return redirect('catalog:cart_index')
 
 
 def cart_clear(request):
     _save_cart(request, {})
-    return redirect('cart_index')
+    return redirect('catalog:cart_index')

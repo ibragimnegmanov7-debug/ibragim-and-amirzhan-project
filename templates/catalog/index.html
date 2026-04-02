@@ -6,11 +6,15 @@
 </head>
 <body>
 <h1>Каталог товаров</h1>
+<form method="get" class="search-form">
+    <input type="search" name="q" placeholder="Поиск товаров" value="{{ request.GET.q|default:'' }}">
+    <button type="submit">Искать</button>
+</form>
 {% if categories %}
     <h2>Категории</h2>
     <ul>
         {% for category in categories %}
-            <li>{{ category.title }}</li>
+            <li><a href="{% url 'catalog:product_list_by_category' category.slug %}">{{ category.title }}</a></li>
         {% endfor %}
     </ul>
 {% endif %}
@@ -21,8 +25,8 @@
     <ul>
         {% for product in products %}
             <li>
-                <strong>{{ product.title }}</strong> — {{ product.price }} руб.
-                <form action="{% url 'cart_add' product.id %}" method="post" style="display:inline; margin-left: 10px;">
+                <strong>{{ product.name }}</strong> — {{ product.price }} руб.
+                <form action="{% url 'catalog:cart_add' product.id %}" method="post" style="display:inline; margin-left: 10px;">
                     {% csrf_token %}
                     <button type="submit">Добавить в корзину</button>
                 </form>
@@ -33,6 +37,6 @@
     <p>Нет доступных товаров.</p>
 {% endif %}
 
-<p><a href="/media-products/">Медиа-продукты</a> | <a href="/orders/">Заказы</a> | <a href="{% url 'cart_index' %}">Перейти в корзину</a></p>
+<p><a href="/media-products/">Медиа-продукты</a> | <a href="/orders/">Заказы</a> | <a href="{% url 'catalog:cart_index' %}">Перейти в корзину</a></p>
 </body>
 </html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }}</title>
+</head>
+<body>
+<h1>{{ product.name }}</h1>
+<p>{{ product.description }}</p>
+<p>Цена: {{ product.price }} тг</p>
+<p>{% if product.stock > 0 %}В наличии{% else %}Нет в наличии{% endif %}</p>
+<p><a href="{% url 'catalog:product_list_by_category' product.catalog.slug %}">Вернуться в каталог</a></p>
+</body>
+</html>
