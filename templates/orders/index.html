@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы</title>
+</head>
+<body>
+<h1>Список заказов</h1>
+{% if orders %}
+    <ul>
+        {% for order in orders %}
+            <li>#{{ order.id }} {{ order.customer_name }} — {{ order.created_at }} — {{ order.delivered|yesno:"Доставлен,Не доставлен" }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Заказов пока нет.</p>
+{% endif %}
+
+<p><a href="/">Вернуться в каталог</a></p>
+</body>
+</html>

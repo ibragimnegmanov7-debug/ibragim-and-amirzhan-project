@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интернет-магазин</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home">Интернет-магазин</a>
+      <button class="menu-toggle" aria-label="Открыть меню">☰</button>
+      <nav class="site-nav">
+        <a href="#home">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#media">Медиа</a>
+        <a href="#cart">Корзина</a>
+        <a href="#about">О проекте</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <h1>Проект магазина на сессиях</h1>
+          <p>Простой интернет-магазин с каталогом, поиском, медиа-разделом и корзиной на sessionStorage.</p>
+          <a class="button" href="#catalog">Перейти в каталог</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Каталог товаров</h2>
+            <p>Поиск и добавление товара в корзину. Данные корзины сохраняются в рамках текущей сессии.</p>
+          </div>
+          <label class="search-field">
+            <span>Поиск</span>
+            <input id="searchInput" type="search" placeholder="Найти товар или категорию">
+          </label>
+        </div>
+        <div id="productList" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section class="media" id="media">
+      <div class="container">
+        <h2>Медиа</h2>
+        <p>Примеры медиа-контента для витрины магазина и оформления карточек.</p>
+        <div class="media-grid">
+          <article class="media-card">
+            <div class="media-preview media-preview-1"></div>
+            <h3>Кампании</h3>
+            <p>Баннеры, промо-материалы и визуальные темы для магазина.</p>
+          </article>
+          <article class="media-card">
+            <div class="media-preview media-preview-2"></div>
+            <h3>Фотографии</h3>
+            <p>Изображения товаров и иллюстрации для страниц.</p>
+          </article>
+          <article class="media-card">
+            <div class="media-preview media-preview-3"></div>
+            <h3>Видео</h3>
+            <p>Встраиваемые видео-ролики и презентации для клиентов.</p>
+          </article>
+          <article class="media-card">
+            <div class="media-preview media-preview-4"></div>
+            <h3>Галерея</h3>
+            <p>Представление товаров в эффектной сетке и слайдерах.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cart" id="cart">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Корзина</h2>
+            <p>Добавляйте товары в корзину, затем перейдите к оформлению. Корзина сохраняется до закрытия вкладки.</p>
+          </div>
+          <button id="clearCartBtn" class="secondary-button">Очистить корзину</button>
+        </div>
+        <div class="cart-details">
+          <div class="cart-summary">
+            <p>Всего товаров: <strong id="cartCount">0</strong></p>
+            <p>Итог: <strong id="cartTotal">0</strong> ₽</p>
+          </div>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+      </div>
+    </section>
+
+    <section class="info" id="about">
+      <div class="container">
+        <h2>О проекте</h2>
+        <p>Проект содержит простую структуру: каталог, поиск, медиа-раздел, корзину на sessionStorage и страницу контактов.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Связаться с нами</h2>
+        <form class="contact-form">
+          <label>
+            Имя
+            <input type="text" name="name" placeholder="Ваше имя" required>
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="example@mail.ru" required>
+          </label>
+          <label>
+            Сообщение
+            <textarea name="message" rows="4" placeholder="Текст сообщения"></textarea>
+          </label>
+          <button type="submit">Отправить</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Онлайн-проект</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
