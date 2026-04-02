@@ -1,6 +1,7 @@
 from decimal import Decimal, InvalidOperation
 
 from django.core.paginator import Paginator
+from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -125,7 +126,17 @@ def cart_add(request, product_id):
     product = get_object_or_404(Product, pk=product_id, is_active=True)
     cart = _get_cart(request)
     product_key = str(product.id)
-    cart[product_key] = cart.get(product_key, 0) + 1
+    current_quantity = cart.get(product_key, 0)
+
+    if product.stock == 0:
+        messages.warning(request, f'Товар "{product.name}" отсутствует на складе.')
+        return redirect('catalog:cart_index')
+
+    if current_quantity >= product.stock:
+        messages.warning(request, f'Нельзя добавить больше {product.stock} шт. товара "{product.name}".')
+        return redirect('catalog:cart_index')
+
+    cart[product_key] = current_quantity + 1
     _save_cart(request, cart)
     return redirect('catalog:cart_index')
 

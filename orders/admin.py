@@ -9,7 +9,7 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'customer_name', 'email', 'created_at', 'delivered')
-    list_filter = ('delivered', 'created_at')
-    search_fields = ('customer_name', 'email')
+    list_display = ('id', 'customer_name', 'email', 'user', 'status', 'created_at', 'delivered')
+    list_filter = ('status', 'delivered', 'created_at')
+    search_fields = ('customer_name', 'email', 'user__username')
     inlines = [OrderItemInline]

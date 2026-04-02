@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<h1>Профиль</h1>
+<p><strong>Логин:</strong> {{ request.user.username }}</p>
+<p><strong>Email:</strong> {{ request.user.email|default:'Не указан' }}</p>
+<form method="post">
+    {% csrf_token %}
+    {{ profile_form.non_field_errors }}
+    <div>
+        {{ profile_form.email.label_tag }}<br>
+        {{ profile_form.email }}
+        {{ profile_form.email.errors }}
+    </div>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

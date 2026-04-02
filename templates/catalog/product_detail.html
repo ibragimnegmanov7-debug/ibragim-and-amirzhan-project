@@ -1,14 +1,14 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ product.name }}</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
 <h1>{{ product.name }}</h1>
 <p>{{ product.description }}</p>
 <p>Цена: {{ product.price }} тг</p>
 <p>{% if product.stock > 0 %}В наличии{% else %}Нет в наличии{% endif %}</p>
-<p><a href="{% url 'catalog:product_list_by_category' product.catalog.slug %}">Вернуться в каталог</a></p>
-</body>
-</html>
+<form action="{% url 'catalog:cart_add' product.id %}" method="post">
+    {% csrf_token %}
+    <button type="submit" {% if product.stock == 0 %}disabled{% endif %}>Добавить в корзину</button>
+</form>
+<p><a href="{% url 'catalog:product_list_by_category' product.catalog.slug %}">Вернуться в категорию</a></p>
+{% endblock %}

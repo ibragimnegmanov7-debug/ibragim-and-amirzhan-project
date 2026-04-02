@@ -1,12 +1,42 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Проект</title>
+    <title>{% block title %}Интернет-магазин{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
 </head>
 <body>
-    <h1>Шаблон Django</h1>
-    <p>Здесь будут располагаться шаблоны для сайта.</p>
+<header>
+    <nav>
+        <a href="{% url 'catalog:catalog_index' %}">Главная</a>
+        <a href="{% url 'catalog:catalog_index' %}">Каталог</a>
+        <a href="{% url 'catalog:cart_index' %}">Корзина{% if cart_quantity %} ({{ cart_quantity }}){% endif %}</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'my_orders' %}">Мои заказы</a>
+        {% endif %}
+    </nav>
+    <div class="user-links">
+        {% if user.is_authenticated %}
+            Привет, {{ user.username }} | <a href="{% url 'profile' %}">Профиль</a> | <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a> / <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </div>
+</header>
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>Интернет-магазин</p>
+</footer>
 </body>
 </html>

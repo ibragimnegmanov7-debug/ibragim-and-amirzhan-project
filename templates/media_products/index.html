@@ -1,10 +1,7 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Медиа продукты</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block title %}Медиа продукты{% endblock %}
+
+{% block content %}
 <h1>Медиа продукты</h1>
 {% if items %}
     <ul>
@@ -15,7 +12,4 @@
 {% else %}
     <p>Пока нет медиа-продуктов.</p>
 {% endif %}
-
-<p><a href="/">Вернуться в каталог</a></p>
-</body>
-</html>
+{% endblock %}

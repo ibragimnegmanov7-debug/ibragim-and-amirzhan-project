@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<h1>Оформление заказа</h1>
+{% if cart_items %}
+    <h2>Состав заказа</h2>
+    <ul>
+        {% for item in cart_items %}
+            <li>{{ item.product.name }} — {{ item.quantity }} шт. × {{ item.product.price }} = {{ item.amount }} руб.</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Итого:</strong> {{ total_price }} руб.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div>
+            {{ form.customer_name.label_tag }}<br>
+            {{ form.customer_name }}
+            {{ form.customer_name.errors }}
+        </div>
+        <div>
+            {{ form.email.label_tag }}<br>
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+        <button type="submit">Подтвердить заказ</button>
+    </form>
+{% else %}
+    <p>Ваша корзина пуста. <a href="{% url 'catalog:catalog_index' %}">Перейти к товарам</a></p>
+{% endif %}
+{% endblock %}

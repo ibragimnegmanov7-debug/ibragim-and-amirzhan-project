@@ -1,10 +1,7 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Каталог</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
 <h1>Каталог товаров</h1>
 <form method="get" class="search-form">
     <input type="search" name="q" placeholder="Поиск товаров" value="{{ request.GET.q|default:'' }}">
@@ -21,12 +18,14 @@
 
 {% if products %}
     <h2>Доступные товары</h2>
-    <p>В корзине {{ cart_quantity }} товар(ов).</p>
-    <ul>
+    <ul class="product-list">
         {% for product in products %}
-            <li>
-                <strong>{{ product.name }}</strong> — {{ product.price }} руб.
-                <form action="{% url 'catalog:cart_add' product.id %}" method="post" style="display:inline; margin-left: 10px;">
+            <li class="product-card">
+                <h3><a href="{% url 'catalog:product_detail' product.slug %}">{{ product.name }}</a></h3>
+                <p>{{ product.description|truncatechars:120 }}</p>
+                <p>Цена: {{ product.price }} руб.</p>
+                <p>{% if product.stock > 0 %}В наличии{% else %}Нет в наличии{% endif %}</p>
+                <form action="{% url 'catalog:cart_add' product.id %}" method="post">
                     {% csrf_token %}
                     <button type="submit">Добавить в корзину</button>
                 </form>
@@ -36,7 +35,4 @@
 {% else %}
     <p>Нет доступных товаров.</p>
 {% endif %}
-
-<p><a href="/media-products/">Медиа-продукты</a> | <a href="/orders/">Заказы</a> | <a href="{% url 'catalog:cart_index' %}">Перейти в корзину</a></p>
-</body>
-</html>
+{% endblock %}
